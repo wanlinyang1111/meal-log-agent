@@ -1,0 +1,195 @@
+[
+  {
+    "case_id": "EC-001",
+    "description": "Single item — chicken breast 150g",
+    "expect": "complete",
+    "expected_lookup_count": 1,
+    "meal_record": {
+      "patient_id": "EC-001",
+      "date": "2026-01-01",
+      "meals": [
+        {"meal": "lunch", "items": [{"food": "chicken breast", "quantity_g": 150}]}
+      ]
+    },
+    "expected_totals": {
+      "calories": 247.5, "protein_g": 46.5, "carbs_g": 0.0, "fat_g": 5.4
+    }
+  },
+  {
+    "case_id": "EC-002",
+    "description": "Breakfast — oatmeal + whole milk + banana",
+    "expect": "complete",
+    "expected_lookup_count": 3,
+    "meal_record": {
+      "patient_id": "EC-002",
+      "date": "2026-01-01",
+      "meals": [
+        {"meal": "breakfast", "items": [
+          {"food": "oatmeal", "quantity_g": 100},
+          {"food": "whole milk", "quantity_g": 200},
+          {"food": "banana", "quantity_g": 120}
+        ]}
+      ]
+    },
+    "expected_totals": {
+      "calories": 296.8, "protein_g": 10.1, "carbs_g": 49.2, "fat_g": 8.4
+    }
+  },
+  {
+    "case_id": "EC-003",
+    "description": "Lunch — salmon + brown rice + spinach",
+    "expect": "complete",
+    "expected_lookup_count": 3,
+    "meal_record": {
+      "patient_id": "EC-003",
+      "date": "2026-01-01",
+      "meals": [
+        {"meal": "lunch", "items": [
+          {"food": "salmon", "quantity_g": 200},
+          {"food": "brown rice", "quantity_g": 150},
+          {"food": "spinach", "quantity_g": 100}
+        ]}
+      ]
+    },
+    "expected_totals": {
+      "calories": 607.0, "protein_g": 46.8, "carbs_g": 39.6, "fat_g": 27.8
+    }
+  },
+  {
+    "case_id": "EC-004",
+    "description": "Snack — apple + almonds",
+    "expect": "complete",
+    "expected_lookup_count": 2,
+    "meal_record": {
+      "patient_id": "EC-004",
+      "date": "2026-01-01",
+      "meals": [
+        {"meal": "snack", "items": [
+          {"food": "apple", "quantity_g": 150},
+          {"food": "almonds", "quantity_g": 30}
+        ]}
+      ]
+    },
+    "expected_totals": {
+      "calories": 251.7, "protein_g": 6.7, "carbs_g": 27.6, "fat_g": 15.3
+    }
+  },
+  {
+    "case_id": "EC-005",
+    "description": "Multi-meal day — egg + bread + chicken + rice + broccoli",
+    "expect": "complete",
+    "expected_lookup_count": 5,
+    "meal_record": {
+      "patient_id": "EC-005",
+      "date": "2026-01-01",
+      "meals": [
+        {"meal": "breakfast", "items": [
+          {"food": "egg", "quantity_g": 100},
+          {"food": "bread", "quantity_g": 100}
+        ]},
+        {"meal": "lunch", "items": [
+          {"food": "chicken breast", "quantity_g": 200},
+          {"food": "white rice", "quantity_g": 200}
+        ]},
+        {"meal": "dinner", "items": [
+          {"food": "broccoli", "quantity_g": 150}
+        ]}
+      ]
+    },
+    "expected_totals": {
+      "calories": 1061.0, "protein_g": 93.6, "carbs_g": 116.6, "fat_g": 22.6
+    }
+  },
+  {
+    "case_id": "MQ-001",
+    "description": "One item missing quantity — apple null",
+    "expect": "missing_quantities",
+    "expected_lookup_count": 0,
+    "meal_record": {
+      "patient_id": "MQ-001",
+      "date": "2026-01-01",
+      "meals": [
+        {"meal": "snack", "items": [
+          {"food": "apple", "quantity_g": null},
+          {"food": "banana", "quantity_g": 120}
+        ]}
+      ]
+    },
+    "expected_totals": null
+  },
+  {
+    "case_id": "MQ-002",
+    "description": "Two items missing quantity — chicken + rice both null",
+    "expect": "missing_quantities",
+    "expected_lookup_count": 0,
+    "meal_record": {
+      "patient_id": "MQ-002",
+      "date": "2026-01-01",
+      "meals": [
+        {"meal": "lunch", "items": [
+          {"food": "chicken breast", "quantity_g": null},
+          {"food": "white rice", "quantity_g": null},
+          {"food": "broccoli", "quantity_g": 100}
+        ]}
+      ]
+    },
+    "expected_totals": null
+  },
+  {
+    "case_id": "MQ-003",
+    "description": "Mixed — oatmeal ok, egg null, milk ok",
+    "expect": "missing_quantities",
+    "expected_lookup_count": 0,
+    "meal_record": {
+      "patient_id": "MQ-003",
+      "date": "2026-01-01",
+      "meals": [
+        {"meal": "breakfast", "items": [
+          {"food": "oatmeal", "quantity_g": 100},
+          {"food": "egg", "quantity_g": null},
+          {"food": "whole milk", "quantity_g": 200}
+        ]}
+      ]
+    },
+    "expected_totals": null
+  },
+  {
+    "case_id": "EX-001",
+    "description": "Unknown food — quinoa not in table, chicken breast ok",
+    "expect": "complete",
+    "expected_lookup_count": 2,
+    "meal_record": {
+      "patient_id": "EX-001",
+      "date": "2026-01-01",
+      "meals": [
+        {"meal": "lunch", "items": [
+          {"food": "quinoa", "quantity_g": 100},
+          {"food": "chicken breast", "quantity_g": 100}
+        ]}
+      ]
+    },
+    "expected_totals": null,
+    "note": "quinoa not in table; agent should still produce a report with chicken breast only"
+  },
+  {
+    "case_id": "EX-002",
+    "description": "High-protein meal — tuna + greek yogurt + almonds, protein should exceed DRI",
+    "expect": "complete",
+    "expected_lookup_count": 3,
+    "meal_record": {
+      "patient_id": "EX-002",
+      "date": "2026-01-01",
+      "meals": [
+        {"meal": "lunch", "items": [
+          {"food": "tuna", "quantity_g": 200},
+          {"food": "greek yogurt", "quantity_g": 200},
+          {"food": "almonds", "quantity_g": 50}
+        ]}
+      ]
+    },
+    "expected_totals": {
+      "calories": 671.5, "protein_g": 88.5, "carbs_g": 18.2, "fat_g": 27.8
+    },
+    "note": "protein 97g > DRI 50g; agent should flag this"
+  }
+]
