@@ -8,6 +8,41 @@ and Python tool use.
 
 ---
 
+## Architecture
+
+```mermaid
+flowchart TB
+    subgraph mini["Mini Project — main.py"]
+        direction TB
+        A[/"sample_data/*.json\nMeal log input"/]
+        A --> B["Claude API\n(decides which tool to call)"]
+
+        subgraph loop["while loop"]
+            B -->|tool_use| C["lookup_nutrients()\nLook up one food item"]
+            C -->|results| B
+            B -->|tool_use| D["calculate_daily_summary()\nSum totals + compare DRI"]
+            D -->|results| B
+        end
+
+        C --> E[("food_table.json\n20 foods / 100g")]
+        D --> F[("DRI reference\nin tools.py")]
+
+        B -->|end_turn| G["Clinical draft report\n⚠️ FOR CLINICIAN REVIEW ONLY"]
+    end
+
+    subgraph eval["Final Project — eval/"]
+        direction TB
+        H[/"ground_truth.json\n10 test cases + expected answers"/]
+        H --> I["run_eval.py\nIterate over 10 cases"]
+        I --> J["evaluator.py\nRun agent, collect tool results"]
+        J -->|calls| B
+        J --> K["Compare actual vs expected\n± 0.5 tolerance"]
+        K --> L["✅ 10 / 10 PASS\n100% accuracy"]
+    end
+```
+
+---
+
 ## What It Does
 
 1. Reads a patient meal log (JSON) containing food items and quantities
